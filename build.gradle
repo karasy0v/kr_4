@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id "jacoco"
 }
 
 repositories {
@@ -23,6 +24,7 @@ tasks.withType(JavaCompile) {
 
 test {
     useJUnitPlatform()
+    finalizedBy jacocoTestReport
 }
 
 tasks.withType(Test) {
@@ -35,5 +37,8 @@ allprojects {
             options.compilerArgs << "-Xlint:unchecked"
         }
     }
+}
+jacocoTestReport {
+    dependsOn test
 }
 
